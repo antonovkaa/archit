@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Архітектурні стилі — інтерактивний урок</title>
+<style>
+:root{--ink:#20263b;--muted:#687087;--paper:#f7f5f0;--card:#fff;--accent:#7457d5;--accent2:#e9e2ff;--line:#e7e4ee;--good:#19764b;--bad:#b33b43}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#222b49,#57458c);color:white;padding:54px 22px 48px}
+.hero{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;color:#d6caff;font-weight:bold}
+h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.05;margin:12px 0}.hero p{max-width:680px;color:#e8e4f5;font-size:1.1rem}
+nav{position:sticky;top:0;background:#fffF;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5;padding:10px 18px;display:flex;justify-content:center;gap:12px}
+nav a{color:var(--ink);text-decoration:none;font-weight:bold;font-size:.92rem;padding:8px 14px;border-radius:30px}nav a:hover{background:var(--accent2)}
+main{max-width:1120px;margin:36px auto;padding:0 20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:42px 0 20px}.section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0}.section-head p{margin:4px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #20263b0a}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#e8e4ee}
+.card-body{padding:18px}.number{color:var(--accent);font-size:.78rem;font-weight:bold;letter-spacing:.08em}.card h3{margin:5px 0 8px;font-size:1.25rem}.card p{margin:0 0 12px;color:#535b70}.clue{background:#f3f0fb;padding:10px 12px;border-radius:10px;font-size:.91rem}.clue b{color:#5540a4}
+.note{margin:24px 0;padding:18px 20px;border-left:4px solid var(--accent);background:#eee9fa;border-radius:0 12px 12px 0}
+#quiz{margin-top:60px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 35px #20263b0c}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.pill{background:var(--accent2);color:#5540a4;padding:6px 12px;border-radius:30px;font-weight:bold;font-size:.86rem}
+.progress{height:8px;background:#eeeaf5;border-radius:20px;overflow:hidden;margin:18px 0 26px}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+#questionImage{width:100%;height:min(42vw,340px);min-height:190px;object-fit:cover;border-radius:15px;background:#eee}
+#question{font-size:1.35rem;margin:20px 0 14px}.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.answer{border:2px solid var(--line);border-radius:12px;background:white;padding:13px 15px;text-align:left;font-size:1rem;cursor:pointer;color:var(--ink);transition:.15s}
+.answer:hover:not(:disabled){border-color:var(--accent);background:#faf8ff}.answer:disabled{cursor:default}.answer.correct{border-color:var(--good);background:#eaf7f0}.answer.wrong{border-color:var(--bad);background:#fff0f0}
+.feedback{margin:16px 0 0;padding:13px 15px;border-radius:12px;display:none}.feedback.show{display:block}.feedback.good{background:#eaf7f0;color:#145b3b}.feedback.bad{background:#fff0f0;color:#8e2e35}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:30px;padding:12px 20px;background:var(--accent);color:white;font-size:1rem;font-weight:bold;cursor:pointer}.btn.secondary{background:#eeeaf5;color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.result{text-align:center;padding:22px 0}.score{font-size:3rem;font-weight:bold;color:var(--accent);margin:8px}.small{font-size:.9rem;color:var(--muted)}
+footer{text-align:center;padding:40px 20px;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){header{padding:38px 20px}nav{gap:2px}nav a{font-size:.82rem;padding:8px}.card img{height:175px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">Мистецтво · Історія · Спостережливість</div>
+<h1>Архітектурні стилі</h1><p>Подорож крізь час і простір: розглянь будівлі, знайди характерні деталі та перевір, чи зможеш упізнати стиль за одним зображенням.</p></div></header>
+<nav><a href="#styles">12 стилів</a><a href="#quiz">Тест</a></nav>
+<main>
+<div class="section-head" id="styles"><div><h2>Навчальна галерея</h2><p>Спочатку розглянь фото, а потім прочитай короткі підказки.</p></div></div>
+<div class="grid" id="styleGrid"></div>
+<div class="note"><b>Порада:</b> звертай увагу на форму вікон, колони, арки, декор, симетрію та загальний силует будівлі. Саме ці деталі часто допомагають визначити стиль.</div>
+<section id="quiz">
+<div class="section-head" style="margin-top:0"><div><h2>Перевір себе!</h2><p>Подивись на будівлю та вибери стиль, до якого вона належить.</p></div></div>
+<div id="quizArea">
+<div class="quiz-top"><span class="pill" id="counter">Запитання 1 із 12</span><span class="small" id="scoreLive">Правильних відповідей: 0</span></div>
+<div class="progress"><span id="progressBar"></span></div>
+<img id="questionImage" alt="Фотографія архітектурної пам’ятки">
+<h3 id="question">Який це архітектурний стиль?</h3>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions"><button class="btn" id="nextBtn" disabled>Наступне запитання →</button></div>
+</div>
+<div id="resultArea" class="result" hidden></div>
+</section>
+</main>
+<footer>Навчальний матеріал для знайомства з історією архітектури. Зображення завантажуються з Wikimedia Commons.</footer>
+<script>
+const styles = [
+{name:"Антична грецька архітектура",desc:"Будівлі храмів із колонами, чіткими пропорціями та гармонійною симетрією. Часто використовували доричний, іонічний і коринфський ордери.",clue:"Колони, фронтон, гармонія та симетрія.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Parthenon_from_west.jpg",alt:"Парфенон в Афінах"},
+{name:"Романський стиль",desc:"Середньовічні масивні споруди, схожі на фортеці. Для них характерні товсті стіни, невеликі вікна та напівкруглі арки.",clue:"Важкі стіни, маленькі вікна, круглі арки.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Speyer_Dom_St._Maria_und_St._Stephan.jpg",alt:"Шпаєрський собор"},
+{name:"Готика",desc:"Високі собори, загострені арки, ребристі склепіння та великі вітражі. Будівлі ніби спрямовані вгору.",clue:"Гострі арки, шпилі, вітражі, вертикальність.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Notre-Dame_de_Paris_2013-07-24.jpg",alt:"Собор Паризької Богоматері"},
+{name:"Ренесанс",desc:"Мистецтво Відродження повернулося до античних ідеалів. Будівлі мають збалансовані пропорції, симетричні фасади, куполи та колони.",clue:"Симетрія, куполи, спокійні пропорції.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Florence_Duomo_from_Michelangelo_hill.jpg",alt:"Собор Санта-Марія-дель-Фйоре"},
+{name:"Бароко",desc:"Пишний і драматичний стиль із вигнутими фасадами, скульптурами, колонами та багатим декором. Створює відчуття руху й урочистості.",clue:"Багато декору, вигнуті лінії, величність.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Trevi_Fountain_Rome.jpg",alt:"Фонтан Треві"},
+{name:"Класицизм",desc:"Стиль, що наслідує античні храми. Для нього характерні строгий порядок, симетрія, колони, трикутні фронтони та стриманий декор.",clue:"Колони, трикутний фронтон, строгість.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Pantheon_in_Paris.jpg",alt:"Пантеон у Парижі"},
+{name:"Рококо",desc:"Легкий, витончений і декоративний стиль. У будівлях та інтер’єрах багато рослинних орнаментів, завитків, асиметричних форм і пастельних кольорів.",clue:"Завитки, ніжний декор, легкість.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Amalienburg_Munich_Interior.jpg",alt:"Інтер’єр Амалієнбургу"},
+{name:"Модерн (ар-нуво)",desc:"Стиль кінця XIX — початку XX століття. Натхненний природою: плавні лінії, рослинні орнаменти, квіти, листя та незвичайні форми.",clue:"Хвилясті лінії, квіти, природні мотиви.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Casa_Batllo_2019.jpg",alt:"Будинок Бальо"},
+{name:"Ар-деко",desc:"Геометричний і декоративний стиль 1920–1930-х років. Впізнається за симетрією, зигзагами, ступінчастими силуетами та блискучими матеріалами.",clue:"Геометрія, зигзаги, ступінчасті форми.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Chrysler_Building_by_David_Shankbone_Retouched.jpg",alt:"Хмарочос Крайслер-білдінг"},
+{name:"Баухауз",desc:"Функціональний модернізм: прості геометричні форми, мінімум декору, великі вікна та практичність. Краса — у простоті й користі.",clue:"Прості форми, скло, функціональність.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Bauhaus_Dessau.jpg",alt:"Будівля Баухаузу в Дессау"},
+{name:"Бруталізм",desc:"Архітектура з масивними геометричними об’ємами та відкритим бетоном. Будівлі часто мають суворий, монументальний вигляд.",clue:"Масивний бетон, грубі фактури, геометрія.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Habitat_67_Montreal.jpg",alt:"Житловий комплекс Habitat 67"},
+{name:"Хай-тек",desc:"Сучасний стиль, у якому конструкції та технології стають частиною вигляду будівлі. Характерні метал, скло, відкриті комунікації.",clue:"Метал, скло, технологічні конструкції.",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Centre_Georges_Pompidou_Paris.jpg",alt:"Центр Помпіду в Парижі"}
+];
+const grid=document.getElementById("styleGrid");
+styles.forEach((s,i)=>{const card=document.createElement("article");card.className="card";card.innerHTML=`<img loading="lazy" src="${s.img}" alt="${s.alt}" onerror="this.style.display='none'"><div class="card-body"><div class="number">СТИЛЬ ${String(i+1).padStart(2,"0")}</div><h3>${s.name}</h3><p>${s.desc}</p><div class="clue"><b>Як упізнати:</b> ${s.clue}</div></div>`;grid.appendChild(card)});
+const quizStyles=[...styles].sort(()=>Math.random()-.5);
+let index=0,score=0,locked=false;
+const image=document.getElementById("questionImage"),answers=document.getElementById("answers"),feedback=document.getElementById("feedback"),next=document.getElementById("nextBtn");
+function renderQuestion(){
+ locked=false;const s=quizStyles[index];document.getElementById("counter").textContent=`Запитання ${index+1} із ${quizStyles.length}`;document.getElementById("scoreLive").textContent=`Правильних відповідей: ${score}`;document.getElementById("progressBar").style.width=`${index/quizStyles.length*100}%`;
+ image.src=s.img;image.alt=s.alt;feedback.className="feedback";feedback.textContent="";answers.innerHTML="";next.disabled=true;
+ const distractors=styles.filter(x=>x.name!==s.name).sort(()=>Math.random()-.5).slice(0,3);
+ const choices=[s,...distractors].sort(()=>Math.random()-.5);
+ choices.forEach(choice=>{const b=document.createElement("button");b.className="answer";b.textContent=choice.name;b.onclick=()=>choose(b,choice,s);answers.appendChild(b)});
+}
+function choose(button,choice,correct){
+ if(locked)return;locked=true;const isRight=choice.name===correct.name;if(isRight)score++;
+ [...answers.children].forEach(b=>{b.disabled=true;if(b.textContent===correct.name)b.classList.add("correct")});
+ if(!isRight)button.classList.add("wrong");
+ feedback.className=`feedback show ${isRight?"good":"bad"}`;feedback.textContent=isRight?`Правильно! ${correct.clue}`:`Це ${choice.name}. Правильна відповідь: ${correct.name}. ${correct.clue}`;
+ document.getElementById("scoreLive").textContent=`Правильних відповідей: ${score}`;next.disabled=false;next.textContent=index===quizStyles.length-1?"Побачити результат":"Наступне запитання →";
+}
+next.onclick=()=>{index++;if(index<quizStyles.length)renderQuestion();else showResult()};
+function showResult(){
+ document.getElementById("quizArea").hidden=true;const r=document.getElementById("resultArea");r.hidden=false;document.getElementById("progressBar").style.width="100%";
+ const percent=Math.round(score/quizStyles.length*100);let message=percent>=85?"Чудово! Ти уважний дослідник архітектури.":percent>=60?"Гарний результат! Повтори стилі, які були складними.":"Є простір для відкриттів! Переглянь галерею ще раз і спробуй знову.";
+ r.innerHTML=`<div class="pill">Тест завершено</div><div class="score">${score} / ${quizStyles.length}</div><h2>${percent}% правильних відповідей</h2><p>${message}</p><button class="btn" id="restart">Пройти тест ще раз</button>`;
+ document.getElementById("restart").onclick=()=>{index=0;score=0;document.getElementById("quizArea").hidden=false;r.hidden=true;quizStyles.sort(()=>Math.random()-.5);renderQuestion()};
+}
+renderQuestion();
+</script>
+</body></html>
